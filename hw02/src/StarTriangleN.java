@@ -5,6 +5,17 @@ public class StarTriangleN {
      */
     public static void starTriangle(int N) {
         // TODO: Fill in this function
+        for (int row = 1; row <= N; row++) {
+            for (int space = 1; space <= N - row; space++) {
+                IO.print(" ");
+            }
+
+            for (int star = 1; star <= row; star++) {
+                IO.print("*");
+            }
+
+            IO.println();
+        }
     }
 
     void main() {
