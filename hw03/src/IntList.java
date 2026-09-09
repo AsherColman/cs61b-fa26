@@ -46,7 +46,7 @@ public class IntList {
         }
         L.first += x;
         L.rest = incrRecursiveDestructive(L.rest, x);
-        return null;
+        return L;
     }
 
     /*
