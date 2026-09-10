@@ -13,19 +13,38 @@ public class IntList {
      *  Modifies the passed list. Iterative (no recursion allowed). */
     public static void replaceID(IntList L, int a, int b) {
         // TODO: Fill in this method (destructive, iterative)
+        IntList p = L;
+        while (p != null) {
+            if (p.first == a) {
+                p.first = b;
+            }
+            p = p.rest;
+        }
     }
 
     /** Returns a copy of L, but with all instances of a replaced by b.
      *  Does not modify the passed list. Recursive. */
     public static IntList replaceRND(IntList L, int a, int b) {
         // TODO: Fill in this method (non-destructive, recursive)
-        return null;
+        if (L == null) {
+            return null;
+        }
+        int headvalue = (L.first == a) ? b : L.first;
+        return new IntList(headvalue, replaceRND(L.rest, a, b));
     }
 
     /** Replaces all instances of a with b in L.
      *  Modifies the passed list. Recursive. */
     public static void replaceRD(IntList L, int a, int b) {
         // TODO: Fill in this method (destructive, recursive)
+        if (L == null) {
+            return;
+        }
+        IntList p = L;
+        if (L.first == a) {
+            L.first = b;
+        }
+        replaceRD(L.rest, a, b);
     }
 
     /** Adds nodes to this list so that the resulting sequence is a stair,

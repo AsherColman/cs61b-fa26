@@ -31,6 +31,13 @@ public class SLList {
      *  5 -> 6 -> 2 -> 10. */
     public void insert(int x, int position) {
         // TODO: Fill in this method
+        IntNode p = sentinel;
+        while (position > 0 && p.next != null) {
+            p = p.next;
+            position -= 1;
+        }
+        p.next = new IntNode(x, p.next);
+        size += 1;
     }
 
     /** Returns the items of this list as an array (provided for testing). */
