@@ -2,6 +2,7 @@ import jh61b.utils.Reflection;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
+import java.util.Deque;
 import java.util.LinkedList;
 
 import static com.google.common.truth.Truth.assertThat;
@@ -52,20 +53,13 @@ public class LinkedListDeque61BTest {
     public void toListEmptyTest() {
         Deque61B<String> lld = new LinkedListDeque61B<>();
         assertThat(lld.toList()).isEmpty();
-    }
-
-    public void toListNonemptyTest() {
-        Deque61B<Integer> lld = new LinkedListDeque61B<>();
-        lld.addLast(1);
-        lld.addLast(2);
-        lld.addLast(3);
-        assertThat(lld.toList()).containsExactly(1, 2, 3).inOrder();
+        assertThat(lld.toList()).isNotNull();
     }
 
     public void addFirstAfterRemoveToEmptyTest() {
         Deque61B<String> lld = new LinkedListDeque61B<>();
         lld.addFirst("a");
-        lld.removeFirst();
+        assertThat(lld.removeFirst()).isEqualTo("a");
         lld.addFirst("b");
         assertThat(lld.toList()).containsExactly("b").inOrder();
     }
@@ -73,9 +67,18 @@ public class LinkedListDeque61BTest {
     public void addLastAfterRemoveToEmptyTest() {
         Deque61B<String> lld = new LinkedListDeque61B<>();
         lld.addLast("a");
-        lld.removeLast();
+        assertThat(lld.removeLast()).isEqualTo("a");
         lld.addLast("b");
         assertThat(lld.toList()).containsExactly("b").inOrder();
+    }
+
+    public void removeFirstTest() {
+        Deque61B<String> lld = new LinkedListDeque61B<>();
+        lld.addLast("a");
+        lld.addLast("b");
+        lld.addLast("c");
+        assertThat(lld.removeFirst()).isEqualTo("a");
+        assertThat(lld.toList()).containsExactly("b", "c").inOrder();
     }
 
     public void removeLastTest() {
@@ -83,8 +86,7 @@ public class LinkedListDeque61BTest {
         lld.addLast("a");
         lld.addLast("b");
         lld.addLast("c");
-        String removed = lld.removeLast();
-        assertThat(removed).isEqualTo("c");
+        assertThat(removeLast()).isEqualTo("c");
         assertThat(lld.toList()).containsExactly("a","b").inOrder();
     }
 
@@ -92,9 +94,8 @@ public class LinkedListDeque61BTest {
         Deque61B<String> lld = new LinkedListDeque61B<>();
         lld.addLast("a");
         lld.addLast("b");
-        lld.removeLast();
-        String removed = lld.removeFirst();
-        assertThat(removed).isEqualTo("a");
+        assertThat(lld.removeLast()).isEqualTo("b");
+        assertThat(lld.removeFirst()).isEqualTo("a");
         assertThat(lld.toList()).isEmpty();
     }
 
@@ -102,9 +103,8 @@ public class LinkedListDeque61BTest {
         Deque61B<String> lld = new LinkedListDeque61B<>();
         lld.addLast("a");
         lld.addLast("b");
-        lld.removeFirst();
-        String removed = lld.removeLast();
-        assertThat(removed).isEqualTo("b");
+        assertThat(lld.removeFirst()).isEqualTo("a");
+        assertThat(lld.removeLast()).isEqualTo("b");
         assertThat(lld.toList()).isEmpty();
     }
 
@@ -113,9 +113,8 @@ public class LinkedListDeque61BTest {
         lld.addLast("a");
         lld.addLast("b");
         lld.addLast("c");
-        lld.removeLast();
-        String removed = lld.removeFirst();
-        assertThat(removed).isEqualTo("a");
+        assertThat(lld.removeLast()).isEqualTo("c");
+        assertThat(lld.removeFirst()).isEqualTo("a");
         assertThat(lld.toList()).containsExactly("b").inOrder();
     }
 
@@ -124,10 +123,9 @@ public class LinkedListDeque61BTest {
         lld.addLast("a");
         lld.addLast("b");
         lld.addLast("c");
-        lld.removeFirst();
-        String removed = lld.removeLast();
-        assertThat(removed).isEqualTo("b");
-        assertThat(lld.toList()).containsExactly("a").inOrder();
+        assertThat(lld.removeFirst()).isEqualTo("a");
+        assertThat(lld.removeLast()).isEqualTo("c");
+        assertThat(lld.toList()).containsExactly("b").inOrder();
     }
 
     public void getFirstEmptyTest() {
@@ -181,9 +179,9 @@ public class LinkedListDeque61BTest {
         lld.addLast("a");
         lld.addLast("b");
         lld.addLast("c");
-        assertThat(lld.get(0)).isEqualTo("a");
-        assertThat(lld.get(1)).isEqualTo("b");
-        assertThat(lld.get(2)).isEqualTo("c");
+        assertThat(lld.getRecursive(0)).isEqualTo("a");
+        assertThat(lld.getRecursive(1)).isEqualTo("b");
+        assertThat(lld.getRecursive(2)).isEqualTo("c");
     }
 
     public void getRecursiveOobLargeTest() {
@@ -211,15 +209,15 @@ public class LinkedListDeque61BTest {
         Deque61B<String> lld = new LinkedListDeque61B<>();
         lld.addLast("a");
         lld.addLast("b");
-        lld.removeFirst();
-        lld.removeLast();
+        assertThat(lld.removeFirst()).isEqualTo("a");
+        assertThat(lld.removeLast()).isEqualTo("b");
         assertThat(lld.size()).isEqualTo(0);
     }
 
     public void sizeAfterRemoveFromEmptyTest() {
         Deque61B<String> lld = new LinkedListDeque61B<>();
-        lld.removeFirst();
-        lld.removeLast();
+        assertThat(lld.removeFirst()).isNull();
+        assertThat(lld.removeLast()).isNull();
         assertThat(lld.size()).isEqualTo(0);
     }
 
