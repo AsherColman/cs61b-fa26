@@ -86,7 +86,7 @@ public class LinkedListDeque61BTest {
         lld.addLast("a");
         lld.addLast("b");
         lld.addLast("c");
-        assertThat(removeLast()).isEqualTo("c");
+        assertThat(lld.removeLast()).isEqualTo("c");
         assertThat(lld.toList()).containsExactly("a","b").inOrder();
     }
 
