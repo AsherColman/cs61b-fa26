@@ -30,7 +30,7 @@ public class LinkedListDeque61BTest {
     }
 
     public void addLastFromEmptyTest() {
-        Deque61B<String> lld = new LinkedListDeqye61B<>();
+        Deque61B<String> lld = new LinkedListDeque61B<>();
         lld.addLast("a");
         assertThat(lld.toList()).containsExactly("a").inOrder();
     }
@@ -50,12 +50,12 @@ public class LinkedListDeque61BTest {
     }
 
     public void toListEmptyTest() {
-        Deque61B<String> lld = new LinkedListDeque61B<>;
+        Deque61B<String> lld = new LinkedListDeque61B<>();
         assertThat(lld.toList()).isEmpty();
     }
 
     public void toListNonemptyTest() {
-        Deque61B<String> lld = new LinkedListDeque61B<>();
+        Deque61B<Integer> lld = new LinkedListDeque61B<>();
         lld.addLast(1);
         lld.addLast(2);
         lld.addLast(3);
@@ -90,7 +90,7 @@ public class LinkedListDeque61BTest {
 
     public void removeFirstToEmptyTest() {
         Deque61B<String> lld = new LinkedListDeque61B<>();
-        lld.addlast("a");
+        lld.addLast("a");
         lld.addLast("b");
         lld.removeLast();
         String removed = lld.removeFirst();
@@ -119,7 +119,7 @@ public class LinkedListDeque61BTest {
         assertThat(lld.toList()).containsExactly("b").inOrder();
     }
 
-    public void removeFirstToOneTest() {
+    public void removeLastToOneTest() {
         Deque61B<String> lld = new LinkedListDeque61B<>();
         lld.addLast("a");
         lld.addLast("b");
