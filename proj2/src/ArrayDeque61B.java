@@ -1,7 +1,6 @@
 import java.util.List;
 import java.util.ArrayList;
 import java.util.Iterator;
-import java.util.NoSuchElementException;
 
 public class ArrayDeque61B<T> implements Deque61B<T> {
 
@@ -210,7 +209,7 @@ public class ArrayDeque61B<T> implements Deque61B<T> {
         @Override
         public T next() {
             if (!hasNext()) {
-                throw new NoSuchElementException();
+                throw new java.util.NoSuchElementException();
             }
             T returnItem = get(pos);
             pos++;
