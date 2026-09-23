@@ -209,7 +209,7 @@ public class ArrayDeque61B<T> implements Deque61B<T> {
         @Override
         public T next() {
             if (!hasNext()) {
-                throw new java.util.NoSuchElementException();
+                throw new RuntimeException("No more elements");
             }
             T returnItem = get(pos);
             pos++;
