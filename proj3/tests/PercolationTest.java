@@ -77,8 +77,6 @@ public class PercolationTest {
         assertThat(p.percolates()).isTrue();
     }
 
-    // TODO: Using the given tests above as a template,
-    //       write some more tests and delete the fail() line
     @Test
     public void initiallyClosedTest() {
         int N = 3;
