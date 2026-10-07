@@ -1,8 +1,7 @@
 import org.junit.jupiter.api.Test;
 
 import static com.google.common.truth.Truth.assertThat;
-import static org.junit.jupiter.api.Assertions.fail;
-
+import static org.junit.jupiter.api.Assertions.assertThrows;
 public class PercolationTest {
 
     /**
@@ -81,8 +80,103 @@ public class PercolationTest {
     // TODO: Using the given tests above as a template,
     //       write some more tests and delete the fail() line
     @Test
-    public void yourFirstTestHere() {
-        fail("Did you write your own tests?");
+    public void initiallyClosedTest() {
+        int N = 3;
+        Percolation p = new Percolation(N);
+        Cell[][] expectedState = {
+                {Cell.CLOSED, Cell.CLOSED, Cell.CLOSED},
+                {Cell.CLOSED, Cell.CLOSED, Cell.CLOSED},
+                {Cell.CLOSED, Cell.CLOSED, Cell.CLOSED},
+        };
+        assertThat(getState(N, p)).isEqualTo(expectedState);
+        assertThat(p.numberOfOpenSites()).isEqualTo(0);
+        assertThat(p.percolates()).isFalse();
+    }
+
+    @Test
+    public void numberOfOpenSitesTest() {
+        Percolation p = new Percolation(3);
+
+        assertThat(p.numberOfOpenSites()).isEqualTo(0);
+
+        p.open(0, 0);
+        assertThat(p.numberOfOpenSites()).isEqualTo(1);
+
+        p.open(1, 0);
+        assertThat(p.numberOfOpenSites()).isEqualTo(2);
+
+        p.open(2, 2);
+        assertThat(p.numberOfOpenSites()).isEqualTo(3);
+    }
+
+    @Test
+    public void openingSameSiteTwiceTest() {
+        Percolation p = new Percolation(3);
+        p.open(1, 1);
+        p.open(1, 1);
+        p.open(1, 1);
+        assertThat(p.numberOfOpenSites()).isEqualTo(1);
+    }
+
+    @Test
+    public void verticalPercolationTest() {
+        Percolation p = new Percolation(3);
+        p.open(0, 1);
+        assertThat(p.percolates()).isFalse();
+        p.open(1, 1);
+        assertThat(p.percolates()).isFalse();
+        p.open(2, 1);
+        assertThat(p.percolates()).isTrue();
+        assertThat(p.isFull(0, 1)).isTrue();
+        assertThat(p.isFull(1, 1)).isTrue();
+        assertThat(p.isFull(2, 1)).isTrue();
+
+    }
+
+    @Test
+    public void disconnectedOpenSiteTest() {
+        Percolation p = new Percolation(3);
+
+        p.open(2, 2);
+
+        assertThat(p.isOpen(2, 2)).isTrue();
+        assertThat(p.isFull(2, 2)).isFalse();
+        assertThat(p.percolates()).isFalse();
+    }
+
+    @Test
+    public void backwashTest() {
+        Percolation p = new Percolation(3);
+
+        p.open(0, 0);
+        p.open(1, 0);
+        p.open(2, 0);
+        assertThat(p.percolates()).isTrue();
+        p.open(2, 2);
+        assertThat(p.isOpen(2, 2)).isTrue();
+        assertThat(p.isFull(2, 2)).isFalse();
+    }
+
+    @Test
+    public void invalidIndexTest() {
+        Percolation p = new Percolation(3);
+        assertThrows(IndexOutOfBoundsException.class,
+                () -> p.open(-1, 0));
+        assertThrows(IndexOutOfBoundsException.class,
+                () -> p.open(-1, 0));
+        assertThrows(IndexOutOfBoundsException.class,
+                () -> p.isOpen(3, 0));
+        assertThrows(IndexOutOfBoundsException.class,
+                () -> p.isFull(0, 3));
+    }
+
+    @Test
+    public void invalidGridSizeTest() {
+        assertThrows(IllegalArgumentException.class,
+                () -> new Percolation(0));
+
+        assertThrows(IllegalArgumentException.class,
+                () -> new Percolation(-1));
     }
 
 }
