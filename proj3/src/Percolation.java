@@ -1,7 +1,6 @@
 import edu.princeton.cs.algs4.WeightedQuickUnionUF;
 
 public class Percolation {
-    // TODO: Add any necessary instance variables.
     private int n;
     private boolean[][] open;
     private int openSites;
@@ -12,7 +11,6 @@ public class Percolation {
 
 
     public Percolation(int N) {
-        // TODO: Fill in this constructor.
         if (N <= 0) {
             throw new IllegalArgumentException();
         }
@@ -26,7 +24,6 @@ public class Percolation {
     }
 
     public void open(int row, int col) {
-        // TODO: Fill in this method.
         validate(row, col);
         if (isOpen(row, col)) {
             return;
@@ -57,13 +54,11 @@ public class Percolation {
     }
 
     public boolean isOpen(int row, int col) {
-        // TODO: Fill in this method.
         validate(row, col);
         return open[row][col];
     }
 
     public boolean isFull(int row, int col) {
-        // TODO: Fill in this method.
         validate(row, col);
         if (!isOpen(row, col)) {
             return false;
@@ -74,17 +69,12 @@ public class Percolation {
     }
 
     public int numberOfOpenSites() {
-        // TODO: Fill in this method.
         return openSites;
     }
 
     public boolean percolates() {
-        // TODO: Fill in this method.
         return uf.connected(virtualTop, virtualBottom);
     }
-
-    // TODO: Add any useful helper methods (we highly recommend this!).
-    // TODO: Remove all TODO comments before submitting.
 
     private int xyTo1D(int row, int col) {
         return row * n + col;
