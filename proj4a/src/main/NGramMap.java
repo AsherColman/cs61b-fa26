@@ -1,6 +1,9 @@
 package main;
 
 import java.util.Collection;
+import edu.princeton.cs.algs4.In;
+import java.util.HashMap;
+import java.util.Map;
 
 import static main.TimeSeries.MAX_YEAR;
 import static main.TimeSeries.MIN_YEAR;
@@ -17,13 +20,36 @@ import static main.TimeSeries.MIN_YEAR;
  */
 public class NGramMap {
 
-    // TODO: Add any necessary static/instance variables.
-
+    private Map<String, TimeSeries> wordHistory;
+    private TimeSeries totalCounts;
     /**
      * Constructs an NGramMap from WORDHISTORYFILENAME and YEARHISTORYFILENAME.
      */
     public NGramMap(String wordHistoryFilename, String yearHistoryFilename) {
-        // TODO: Fill in this constructor. See the "NGramMap Tips" section of the spec for help.
+        wordHistory = new HashMap<>();
+        totalCounts = new TimeSeries();
+        In worldFile = new In(wordHistoryFilename);
+        while (worldFile.hasNextLine()) {
+            String line = worldFile.readLine();
+            String[] parts = line.split("\t");
+            String word = parts[0];
+            int year = Integer.parseInt(parts[1]);
+            double count = Double.parseDouble(parts[2]);
+            if (!wordHistory.containsKey(word)) {
+                wordHistory.put(word, new TimeSeries());
+            }
+            wordHistory.get(word).put(year, count);
+
+        }
+            In yearFile = new In(yearHistoryFilename);
+            while (yearFile.hasNextLine()) {
+                String line = yearFile.readLine();
+                String[] parts = line.split(",");
+                int year = Integer.parseInt(parts[0]);
+                double total = Double.parseDouble(parts[1]);
+                totalCounts.put(year, total);
+            }
+            yearFile.close();
     }
 
     /**
@@ -34,8 +60,10 @@ public class NGramMap {
      * returns an empty TimeSeries.
      */
     public TimeSeries countHistory(String word, int startYear, int endYear) {
-        // TODO: Fill in this method.
-        return null;
+        if (!wordHistory.containsKey(word)) {
+            return new TimeSeries();
+        }
+        return new TimeSeries(wordHistory.get(word), startYear, endYear);
     }
 
     /**
@@ -45,16 +73,14 @@ public class NGramMap {
      * is not in the data files, returns an empty TimeSeries.
      */
     public TimeSeries countHistory(String word) {
-        // TODO: Fill in this method.
-        return null;
+        return countHistory(word, MIN_YEAR, MAX_YEAR);
     }
 
     /**
      * Returns a defensive copy of the total number of words recorded per year in all volumes.
      */
     public TimeSeries totalCountHistory() {
-        // TODO: Fill in this method.
-        return null;
+        return new TimeSeries(totalCounts, MIN_YEAR, MAX_YEAR);
     }
 
     /**
@@ -63,8 +89,9 @@ public class NGramMap {
      * TimeSeries.
      */
     public TimeSeries weightHistory(String word, int startYear, int endYear) {
-        // TODO: Fill in this method.
-        return null;
+        TimeSeries counts = countHistory(word, startYear, endYear);
+        TimeSeries totals = new TimeSeries(totalCounts, startYear, endYear);
+        return counts.dividedBy(totals);
     }
 
     /**
@@ -73,8 +100,7 @@ public class NGramMap {
      * TimeSeries.
      */
     public TimeSeries weightHistory(String word) {
-        // TODO: Fill in this method.
-        return null;
+        return weightHistory(word, MIN_YEAR, MAX_YEAR);
     }
 
     /**
@@ -84,8 +110,13 @@ public class NGramMap {
      */
     public TimeSeries summedWeightHistory(Collection<String> words,
                                           int startYear, int endYear) {
-        // TODO: Fill in this method.
-        return null;
+        TimeSeries sum = new TimeSeries();
+        for (String word : words) {
+            TimeSeries counts = countHistory(word, startYear, endYear);
+            sum = sum.plus(counts);
+        }
+        TimeSeries totals = new TimeSeries(totalCounts, startYear, endYear);
+        return sum.dividedBy(totals);
     }
 
     /**
@@ -93,10 +124,6 @@ public class NGramMap {
      * exist in this time frame, ignore it rather than throwing an exception.
      */
     public TimeSeries summedWeightHistory(Collection<String> words) {
-        // TODO: Fill in this method.
-        return null;
+        return summedWeightHistory(words, MIN_YEAR, MAX_YEAR);
     }
-
-    // TODO: Add any private helper methods.
-    // TODO: Remove all TODO comments before submitting.
 }
