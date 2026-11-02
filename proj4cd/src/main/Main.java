@@ -31,10 +31,19 @@ public class Main {
     }
     public static void main(String[] args) {
         NgordnetServer hns = new NgordnetServer();
+        NGramMap ngm = new NGramMap(
+                WORD_HISTORY_SIZE3_FILE,
+                YEAR_HISTORY_FILE
+        );
 
-        // TODO: modify HyponymsHandler
+        WordNet wordNet = new WordNet(
+                "./data/synsets_size16.txt",
+                "./data/hyponyms_size16.txt"
+        );
+
         // hns.register("hyponyms", new HyponymsHandler());
         // Register all handlers before calling startUp.
+        hns.register("hyponyms", new HyponymsHandler(wordNet));
         hns.startUp();
 
         System.out.println("Finished server startup! Visit http://localhost:4567/ngordnet.html");
