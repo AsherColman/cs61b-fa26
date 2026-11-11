@@ -1,12 +1,15 @@
 package hashmap;
 
 import java.util.Collection;
+import java.util.LinkedList;
+import java.util.Set;
+import java.util.Iterator;
 
 /**
  *  A hash table-backed Map implementation.
  *
  *  Assumes null keys will never be inserted, and does not resize down upon remove().
- *  @author YOUR NAME HERE
+ *  @author Asher Colman
  */
 public class MyHashMap<K, V> implements Map61B<K, V> {
 
@@ -26,12 +29,18 @@ public class MyHashMap<K, V> implements Map61B<K, V> {
 
     /* Instance Variables */
     private Collection<Node>[] buckets;
+    private int size;
+    private double maxLoadFactor;
     // You should probably define some more!
 
     /** Constructors */
-    public MyHashMap() { }
+    public MyHashMap() {
+        this(16, 0.75);
+    }
 
-    public MyHashMap(int initialCapacity) { }
+    public MyHashMap(int initialCapacity) {
+        this(initialCapacity, 0.75);
+    }
 
     /**
      * MyHashMap constructor that creates a backing array of initialCapacity.
@@ -40,7 +49,14 @@ public class MyHashMap<K, V> implements Map61B<K, V> {
      * @param initialCapacity initial size of backing array
      * @param loadFactor maximum load factor
      */
-    public MyHashMap(int initialCapacity, double loadFactor) { }
+    public MyHashMap(int initialCapacity, double loadFactor) {
+        buckets = new Collection[initialCapacity];
+        for (int i = 0; i < initialCapacity; i++) {
+            buckets[i] = createBucket();
+        }
+        size = 0;
+        maxLoadFactor = loadFactor;
+    }
 
     /**
      * Returns a data structure to be a hash table bucket
@@ -63,11 +79,93 @@ public class MyHashMap<K, V> implements Map61B<K, V> {
      * OWN BUCKET DATA STRUCTURES WITH THE NEW OPERATOR!
      */
     protected Collection<Node> createBucket() {
-        // TODO: Fill in this method.
+        return new LinkedList<>();
+    }
+
+    private int getBucketIndex(K key) {
+        return Math.floorMod(key.hashCode(), buckets.length);
+    }
+
+    private Node findNode(K key) {
+        int index = getBucketIndex(key);
+        for (Node node : buckets[index]) {
+            if (key.equals(node.key)) {
+                return node;
+            }
+        }
         return null;
     }
 
-    // TODO: Implement the methods of the Map61B Interface below
-    // Your code won't compile until you do so!
+    @Override
+    public void clear() {
+        for (Collection<Node> bucket : buckets) {
+            bucket.clear();
+        }
+        size = 0;
+    }
 
+    @Override
+    public boolean containsKey(K key) {
+        return findNode(key) != null;
+    }
+
+    @Override
+    public V get(K key) {
+        Node node = findNode(key);
+        if (node == null) {
+            return null;
+        }
+        return node.value;
+    }
+
+    @Override
+    public int size() {
+        return size;
+    }
+
+    @Override
+    public void put(K key, V value) {
+        Node existingNode = findNode(key);
+        if (existingNode != null) {
+            existingNode.value = value;
+            return;
+        }
+        int index = getBucketIndex(key);
+        buckets[index].add(new Node(key, value));
+        size++;
+
+        if ((double) size / buckets.length > maxLoadFactor) {
+            resize(buckets.length * 2);
+        }
+    }
+
+    private void resize(int newCapacity) {
+        Collection<Node>[] oldBuckets = buckets;
+        buckets = new Collection[newCapacity];
+        for (int i = 0; i < newCapacity; i++) {
+            buckets[i] = createBucket();
+        }
+
+        for (Collection<Node> bucket : oldBuckets) {
+            for (Node node : bucket) {
+                int index = getBucketIndex(node.key);
+                buckets[index].add(node);
+            }
+        }
+    }
+
+    @Override
+    public Set<K> keySet() {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public V remove(K key) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public Iterator<K> iterator() {
+        throw new UnsupportedOperationException();
+    }
 }

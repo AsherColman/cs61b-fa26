@@ -1,0 +1,36 @@
+All tests used strings of length L = 10.
+
+1. Random Insertion Speed Test:
+N, ULLMap, MyHashMap, Java HashMap
+1000, 0.01, 0.01, 0.00
+5000, 0.06, 0.19, 0.00
+10000, 0.26, 0.19, 0.00
+50000, Stack overflow, 0.08, 0.04
+
+Observations:
+MyHashMap and Java's built-in HashMap generally performed much better than ULLMap as N increased. At 50,0000 insertions, ULLMap encountered a Stack Overflow, while MyHashMap finished in 0.08 seconds and Java's HashMap finished in 0.04 seconds. This makes sense because hash tables have an expected O(1) insertion time, while ULLMap can take O(N) per insertion. MyHashMap's timing at 10,000 was unusually high, possibly due to JVM warm-up or other runtime factors.
+
+2. In-Order Insertion Speed Test
+
+N, ULLMap, MyHashMap, Java HashMap
+1000, 0.02, 0.01, 0.00
+5000, 0.09, 0.01, 0.00
+10000, 0.32, 0.02, 0.01
+50000, Stack Overflow, 0.09, 0.05
+
+Observations:
+MyHashMap and Java's HashMap were significantly faster than ULLMap when inserting strings in sorted order. At 10,000 insertions, MyHashMap took 0.02 seconds compared to ULLMap's 0.32 seconds. Sorting the keys did not significantly affect the HashMaps because they use hash codes rather than key ordering to determine where elements are stored. HashMaps are generally better than BSTMaps or TreeMaps when we only need fast insertion, lookup, and deletion, without maintaining sorted order. HashMaps provide expected O(1) operations, while balanced tree maps generally take O(log N). However, TreeMaps are more useful when we need sorted keys, range queries, or ordered traversal.
+
+3. Different Bucket Types Speed Test
+
+N, ArrayList, LinkedList, HashSet, Stack, ArrayDeque
+1000, 0.02, 0.01, 0.01, 0.02, 0.01
+5000, 0.01, 0.01, 0.01, 0.01, 0.01
+1000, 0.01, 0.01, 0.01, 0.01, 0.01
+50000, 0.09, 0.10, 0.15, 0.14, 0.08
+
+Observations:
+All five bucket implementations performed similarly for smaller input sizes. At 50,000 insertions, ArrayDeque was the fastest at 0.08 seconds, while HashSet was the slowest at 0.15 seconds.
+There was no major difference in how the implementation scaled. This makes sense because a well-distributed hash function and resizing keep the average number of elements per bucket small. Therefore, iterating thorugh a bucket generally takes a constant expected time regardless of the underlying collection type.
+Using constant-time HashSet lookups inside the buckets would not improve the overall expected asymptotic runtime, because MyHashMap already provides expected O(1) operations.
+It could potentially help with unusually large buckets caused by many hash collisions, but would introduce additional overhead for normal operations.
