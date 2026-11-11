@@ -12,7 +12,8 @@ import java.util.Iterator;
  *  @author Asher Colman
  */
 public class MyHashMap<K, V> implements Map61B<K, V> {
-
+    private static final int DEFAULT_CAPACITY = 16;
+    private static final double DEFAULT_LOAD_FACTOR = 0.75;
     /**
      * Protected helper class to store key/value pairs
      * The protected qualifier allows subclass access
@@ -35,11 +36,11 @@ public class MyHashMap<K, V> implements Map61B<K, V> {
 
     /** Constructors */
     public MyHashMap() {
-        this(16, 0.75);
+        this(DEFAULT_CAPACITY, DEFAULT_LOAD_FACTOR);
     }
 
     public MyHashMap(int initialCapacity) {
-        this(initialCapacity, 0.75);
+        this(initialCapacity, DEFAULT_LOAD_FACTOR);
     }
 
     /**
