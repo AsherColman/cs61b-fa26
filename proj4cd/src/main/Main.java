@@ -32,18 +32,18 @@ public class Main {
     public static void main(String[] args) {
         NgordnetServer hns = new NgordnetServer();
         NGramMap ngm = new NGramMap(
-                WORD_HISTORY_SIZE3_FILE,
+                WORD_HISTORY_SIZE14377_FILE,
                 YEAR_HISTORY_FILE
         );
 
         WordNet wordNet = new WordNet(
-                "./data/synsets_size16.txt",
-                "./data/hyponyms_size16.txt"
+                SYNSETS_SIZE82191_FILE,
+                HYPONYMS_SIZE82191_FILE
         );
 
         // hns.register("hyponyms", new HyponymsHandler());
         // Register all handlers before calling startUp.
-        hns.register("hyponyms", new HyponymsHandler(wordNet));
+        hns.register("hyponyms", new HyponymsHandler(wordNet, ngm));
         hns.startUp();
 
         System.out.println("Finished server startup! Visit http://localhost:4567/ngordnet.html");

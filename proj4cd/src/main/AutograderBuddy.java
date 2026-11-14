@@ -8,7 +8,11 @@ public class AutograderBuddy {
     public static NgordnetQueryHandler getHyponymsHandler(
             String wordHistoryFile, String yearHistoryFile,
             String synsetFile, String hyponymFile) {
+
         WordNet wordNet = new WordNet(synsetFile, hyponymFile);
-        return new HyponymsHandler(wordNet);
+        NGramMap nGramMap = new NGramMap(
+                wordHistoryFile, yearHistoryFile);
+
+        return new HyponymsHandler(wordNet, nGramMap);
     }
 }
