@@ -24,6 +24,9 @@ public class World {
                 tiles[x][y] = Tileset.NOTHING;
             }
         }
+        addRooms();
+        addHallways();
+        addWalls();
     }
 
     public TETile[][] getTiles() {
