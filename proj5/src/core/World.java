@@ -94,6 +94,4 @@ public class World {
         }
         return false;
     }
-    // build your own world!
-
 }
