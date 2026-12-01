@@ -25,7 +25,6 @@ public class World {
             }
         }
         addRooms();
-        addHallways();
         addWalls();
     }
 
@@ -34,39 +33,84 @@ public class World {
     }
 
     private void addRooms() {
-        int numRooms = RandomUtils.uniform(random, 12, 20);
-        for (int i = 0; i < 1000 && rooms.size() < numRooms; i++) {
-            int w = RandomUtils.uniform(random, 4, 13);
-            int h = RandomUtils.uniform(random, 4, 10);
+        int numRooms = RandomUtils.uniform(random, 15, 25);
+        for (int i = 0; i < 3000 && rooms.size() < numRooms; i++) {
+            int w = RandomUtils.uniform(random, 5, 15);
+            int h = RandomUtils.uniform(random, 4, 11);
             int x = RandomUtils.uniform(random, 1, WIDTH - w);
             int y = RandomUtils.uniform(random, 1, HEIGHT - h);
-            if (!overlaps(x, y, w, h)) {
-                rooms.add(new int[]{x, y, w, h});
+            int[] room = {x, y, w, h};
+            if (isClear(room) && (rooms.isEmpty() || connect(room))) {
                 drawFloor(x, y, w, h);
+                rooms.add(room);
             }
         }
     }
 
-    private boolean overlaps(int x, int y, int w, int h) {
-        for (int[] r : rooms) {
-            if (x - 1 < r[0] + r[2] && x + w + 1 > r[0] && y - 1 <r[1] + r[3] && y + h + 1 > r[1]) {
+    private boolean isClear(int[] r) {
+        for (int i = Math.max(0, r[0] - 2); i<= Math.min(WIDTH - 1, r[0] + r[2] + 1); i++) {
+            for (int j = Math.max(0, r[1] - 2); j <= Math.min(HEIGHT - 1, r[1] + r[3] + 1); j++) {
+                if (tiles[i][j] == Tileset.FLOOR) {
+                    return false;
+                }
+            }
+        }
+        return true;
+    }
+
+    private boolean connect(int[] room) {
+        List<int[]> sorted = new ArrayList<>(rooms);
+        sorted.sort((p, q) -> distance(room, p) - distance(room, q));
+        for (int[] other : sorted) {
+            if (tryHallway(room, other) || tryHallway(other, room)) {
                 return true;
             }
         }
         return false;
     }
 
-    private void addHallways() {
-        for (int i = 1; i < rooms.size(); i++) {
-            int[] a = rooms.get(i-1);
-            int[] b = rooms.get(i);
+    private int distance(int[] a, int[] b) {
+        return Math.abs(a[0] + a[2] / 2 - b[0] - b[2] / 2) + Math.abs(a[1] + a[3] / 2 - b[1] - b[3] / 2);
+        }
+
+    private boolean tryHallway(int[] a, int[] b){
+
             int ax = a[0] + a[2] / 2;
             int ay = a[1] + a[3] / 2;
             int bx = b[0] + b[2] / 2;
             int by = b[1] + b[3] / 2;
-            drawFloor(Math.min(ax, bx), ay, Math.abs(ax - bx) + 1, 1);
-            drawFloor(bx, Math.min(ay, by), 1, Math.abs(ay - by) + 1);
+            if (bx == a[0] - 1 || bx == a[0] + a[2] || ay == b[1] - 1 || ay == b[1] + b[3]) {
+                return false;
+            }
+            List<int[]> path = new ArrayList<>();
+            for (int x = Math.min(ax, bx); x <= Math.max(ax, bx); x++) {
+                path.add(new int[]{x, ay});
+            }
+            for (int y = Math.min(ay, by); y <= Math.max(ay, by); y++) {
+                path.add(new int[]{bx, y});
+            }
+
+            for (int[] p : path) {
+                if (inside(a, p[0], p[1]) || inside(b, p[0], p[1])) {
+                    continue;
+                }
+                for (int i = p[0] - 1; i <= p[0] + 1; i++) {
+                    for (int j = p[1] - 1; j <= p[1] + 1; j++) {
+                        if (tiles[i][j] == Tileset.FLOOR && !inside(a, i, j) && !inside(b, i, j)) {
+                            return false;
+                        }
+                    }
+                }
+            }
+
+        for (int[] p : path) {
+            tiles[p[0]][p[1]] = Tileset.FLOOR;
         }
+        return true;
+    }
+
+        private boolean inside(int[] r, int x, int y) {
+        return x>= r[0] && x < r[0] + r[2] && y >= r[1] && y < r[1] + r[3];
     }
 
     private void drawFloor(int x, int y, int w, int h) {
