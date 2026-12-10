@@ -208,5 +208,3 @@ Domain Emphasis: Economics
 
 \[LinkedIn](https://www.linkedin.com/in/ashercolman/) | \[GitHub](https://github.com/AsherColman)
 
-
-
