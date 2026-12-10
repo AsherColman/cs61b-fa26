@@ -1,8 +1,8 @@
-\# CS 61B — Data Structures and Algorithms
+# CS 61B — Data Structures and Algorithms
 
 
 
-\*\*University of California, Berkeley | Fall 2026\*\*
+**University of California, Berkeley | Fall 2026**
 
 
 
@@ -10,33 +10,33 @@ A collection of Java projects exploring data structures, algorithms, software en
 
 
 
-\## Technologies \& Technical Skills
+## Technologies & Technical Skills
 
 
 
-\- \*\*Languages:\*\* Java
+- **Languages:** Java
 
-\- \*\*Tools:\*\* Git, GitHub, IntelliJ IDEA, JUnit
+- **Tools:** Git, GitHub, IntelliJ IDEA, JUnit
 
-\- \*\*Data Structures:\*\* Linked lists, circular arrays, deques, trees, graphs, disjoint sets
+- **Data Structures:** Linked lists, circular arrays, deques, trees, graphs, disjoint sets
 
-\- \*\*Algorithms:\*\* Graph traversal, shortest paths, procedural generation, connectivity analysis
+- **Algorithms:** Graph traversal, shortest paths, procedural generation, connectivity analysis
 
-\- \*\*Data Processing:\*\* Time-series analysis, data aggregation, semantic search, image processing
+- **Data Processing:** Time-series analysis, data aggregation, semantic search, image processing
 
-\- \*\*Software Engineering:\*\* Object-oriented programming, unit testing, version control, collaborative development
-
-
-
-\## Featured Projects
+- **Software Engineering:** Object-oriented programming, unit testing, version control, collaborative development
 
 
 
-\### Project 4A — NGrams \& Time-Series Analysis
+## Featured Projects
 
 
 
-\[View Project](./project-04a-ngram-time-series)
+### Project 4A — NGrams & Time-Series Analysis
+
+
+
+[View Project](./project-04a-ngram-time-series)
 
 
 
@@ -44,25 +44,25 @@ A data processing application for analyzing historical word usage and frequency 
 
 
 
-\- Processing and querying historical word-frequency datasets.
+- Processing and querying historical word-frequency datasets.
 
-\- Implementing time-series data structures and operations.
+- Implementing time-series data structures and operations.
 
-\- Calculating normalized word frequencies and aggregating historical trends.
+- Calculating normalized word frequencies and aggregating historical trends.
 
-\- Supporting text-based and graphical data visualization.
-
-
-
-\*\*Concepts:\*\* Time-series analysis, data aggregation, TreeMaps, data visualization.
+- Supporting text-based and graphical data visualization.
 
 
 
-\### Project 4C/D — WordNet \& Semantic Search
+**Concepts:** Time-series analysis, data aggregation, TreeMaps, data visualization.
 
 
 
-\[View Project](./project-04cd-wordnet)
+### Project 4C/D — WordNet & Semantic Search
+
+
+
+[View Project](./project-04cd-wordnet)
 
 
 
@@ -70,25 +70,25 @@ A graph-based application for exploring semantic relationships between words usi
 
 
 
-\- Representing relationships between words using directed graphs.
+- Representing relationships between words using directed graphs.
 
-\- Traversing graphs to identify related words and hyponyms.
+- Traversing graphs to identify related words and hyponyms.
 
-\- Integrating historical word-frequency data with semantic queries.
+- Integrating historical word-frequency data with semantic queries.
 
-\- Ranking query results based on word usage within specified time intervals.
-
-
-
-\*\*Concepts:\*\* Graph traversal, semantic search, data retrieval, frequency-based ranking.
+- Ranking query results based on word usage within specified time intervals.
 
 
 
-\### Project 5 — Build Your Own World (BYOW)
+**Concepts:** Graph traversal, semantic search, data retrieval, frequency-based ranking.
 
 
 
-\[View Project](./project-05-build-your-own-world)
+### Project 5 — Build Your Own World (BYOW)
+
+
+
+[View Project](./project-05-build-your-own-world)
 
 
 
@@ -96,27 +96,27 @@ A collaborative Java game development project featuring procedurally generated, 
 
 
 
-\- Generating reproducible randomized environments using numerical seeds.
+- Generating reproducible randomized environments using numerical seeds.
 
-\- Designing interconnected rooms, hallways, and tile-based environments.
+- Designing interconnected rooms, hallways, and tile-based environments.
 
-\- Implementing player movement and interactive game mechanics.
+- Implementing player movement and interactive game mechanics.
 
-\- Developing persistent game states through saving and loading functionality.
+- Developing persistent game states through saving and loading functionality.
 
-\- Collaborating through Git-based version control.
-
-
-
-\*\*Concepts:\*\* Procedural generation, pseudorandomness, object-oriented design, state management, collaborative software development.
+- Collaborating through Git-based version control.
 
 
 
-\### Project 3 — Percolation
+**Concepts:** Procedural generation, pseudorandomness, object-oriented design, state management, collaborative software development.
 
 
 
-\[View Project](./project-03-percolation)
+### Project 3 — Percolation
+
+
+
+[View Project](./project-03-percolation)
 
 
 
@@ -124,23 +124,23 @@ A computational model of percolation through a two-dimensional grid using disjoi
 
 
 
-\- Modeling connectivity between grid elements.
+- Modeling connectivity between grid elements.
 
-\- Applying Union-Find operations to determine whether a system percolates.
+- Applying Union-Find operations to determine whether a system percolates.
 
-\- Testing connectivity under different grid configurations.
-
-
-
-\*\*Concepts:\*\* Union-Find, connectivity, computational modeling, algorithmic efficiency.
+- Testing connectivity under different grid configurations.
 
 
 
-\### Lab 11 — Seam Carving
+**Concepts:** Union-Find, connectivity, computational modeling, algorithmic efficiency.
 
 
 
-\[View Project](./lab-11-seam-carving)
+### Lab 11 — Seam Carving
+
+
+
+[View Project](./lab-11-seam-carving)
 
 
 
@@ -148,11 +148,11 @@ An exploration of content-aware image resizing through graph-based shortest-path
 
 
 
-\*\*Concepts:\*\* Image processing, graph modeling, shortest paths, algorithm optimization.
+**Concepts:** Image processing, graph modeling, shortest paths, algorithm optimization.
 
 
 
-\## Additional Projects
+## Additional Projects
 
 
 
@@ -160,15 +160,15 @@ An exploration of content-aware image resizing through graph-based shortest-path
 
 |---|---|
 
-| \[Project 1 — Linked List Deque](./project-01-linked-list-deque) | Double-ended queue implementation using linked lists, generics, and unit testing. |
+| [Project 1 — Linked List Deque](./project-01-linked-list-deque) | Double-ended queue implementation using linked lists, generics, and unit testing. |
 
-| \[Project 2 — Array Deque](./project-02-array-deque) | Circular array-based deque with dynamic resizing and efficient insertion and removal operations. |
+| [Project 2 — Array Deque](./project-02-array-deque) | Circular array-based deque with dynamic resizing and efficient insertion and removal operations. |
 
-| \[Lab 12 — World Generation](./lab-12-world-generation) | Tile-based rendering, seeded randomness, shape generation, and collaborative Git development. |
+| [Lab 12 — World Generation](./lab-12-world-generation) | Tile-based rendering, seeded randomness, shape generation, and collaborative Git development. |
 
 
 
-\## Development History
+## Development History
 
 
 
@@ -180,7 +180,7 @@ Project 5 and Lab 12 were completed collaboratively, with original contributor a
 
 
 
-\## Academic Integrity
+## Academic Integrity
 
 
 
@@ -192,11 +192,11 @@ Course-provided starter code and instructional materials remain attributable to 
 
 
 
-\## Author
+## Author
 
 
 
-\*\*Asher Colman\*\*
+**Asher Colman**
 
 
 
@@ -206,5 +206,5 @@ Domain Emphasis: Economics
 
 
 
-\[LinkedIn](https://www.linkedin.com/in/ashercolman/) | \[GitHub](https://github.com/AsherColman)
+[LinkedIn](https://www.linkedin.com/in/ashercolman/) | [GitHub](https://github.com/AsherColman)
 
