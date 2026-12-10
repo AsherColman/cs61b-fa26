@@ -1,0 +1,64 @@
+package shapes;
+
+import tileengine.TETile;
+import tileengine.Tileset;
+
+/**
+ * A plus sign made of FLOWER tiles, with arms ARM tiles long. (x, y) is the bottom-left
+ * corner of its box, so its center is (x + arm, y + arm).
+ *
+ * For example, new Plus(3, 3, 2) is centered at (5, 5). It covers (3, 5) through (7, 5)
+ * horizontally and (5, 3) through (5, 7) vertically:
+ *
+ *       ❀
+ *       ❀
+ *   ❀ ❀ ❀ ❀ ❀
+ *       ❀
+ *       ❀
+ *
+ * PARTNER A: this file is yours. Partner B should not edit it.
+ */
+public class Plus implements Shape {
+    public static final TETile TILE = Tileset.FLOWER;
+
+    private final int x;
+    private final int y;
+    private final int arm;
+
+    public Plus(int x, int y, int arm) {
+        this.x = x;
+        this.y = y;
+        this.arm = arm;
+    }
+
+    @Override
+    public int x() {
+        return x;
+    }
+
+    @Override
+    public int y() {
+        return y;
+    }
+
+    @Override
+    public int width() {
+        return 2 * arm + 1;
+    }
+
+    @Override
+    public int height() {
+        return 2 * arm + 1;
+    }
+
+    @Override
+    public void draw(TETile[][] world) {
+        for (int i = x; i <= x + 2 * arm; i++) {
+            world[i][y + arm] = TILE;
+        }
+
+        for (int j = y; j<= y + 2 * arm; j++) {
+            world[x + arm][j] = TILE;
+        }
+    }
+}
